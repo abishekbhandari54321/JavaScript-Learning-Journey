@@ -1,0 +1,55 @@
+<html>
+    <head>
+        <title>Cookies</title>
+    </head>
+
+<body>
+
+    <h3>Cookies</h3>
+    <button onclick="setCookies('dark')">Set Dark Theme</button>
+    <button onclick="setCookies('light')">Set Light Theme</button>
+    <button onclick="displayCookies()">Display Cookies</button>
+    <button onclick="cookiesExpires()">Set Expiry</button>
+    <button onclick="clearCookies()">Clear Cookies</button>
+
+     <script>
+         function displayCookies(){
+            console.log(document.cookie);
+        }
+
+        function cookiesExpires(){
+            const date = new Date();
+            date.setDate(date.getDate()+1);
+            document.cookie=`name=Abishek;expires=${date.toUTCString()}`;
+        }
+
+        function clearCookies(){
+            document.cookie=`name=Abishek;expires=sat, 16 Dec, 2026 01:30:00 UTC`;
+
+
+        }
+
+        function setCookies(theme){
+            document.cookie="theme="+theme;
+            handleTheme();
+        }    
+
+        function handleTheme(){
+            if(document.cookie.includes("theme=dark")){
+                document.body.style.backgroundColor="black";
+                document.body.style.color="white";
+            }
+            else{
+                document.body.style.backgroundColor="white";
+                document.body.style.color="black";
+            }
+        }
+
+       
+
+        setCookies();
+        handleTheme();
+        
+    </script>
+</body>
+</html>
